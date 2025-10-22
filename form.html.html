@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج جمع بيانات النساء المعيلات</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input, .radio-item input {
+            margin-left: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .checkbox-group, .radio-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>بطاقة بحث اجتماعي للنساء المعيلات</h1>
+        
+        <form id="womenBreadwinnersForm">
+            <!-- البيانات الشخصية -->
+            <div class="section">
+                <h2>البيانات الشخصية للمرأة المعيلة</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">الاسم رباعي</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="birthDate">تاريخ الميلاد</label>
+                    <input type="date" id="birthDate" name="birthDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idNumber">رقم الهوية</label>
+                    <input type="text" id="idNumber" name="idNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">رقم الهاتف</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentAddress">عنوان السكن الحالي</label>
+                    <input type="text" id="currentAddress" name="currentAddress" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="previousAddress">عنوان السكن السابق</label>
+                    <input type="text" id="previousAddress" name="previousAddress">
+                </div>
+                
+                <div class="form-group">
+                    <label>الحالة الاجتماعية</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="divorced" name="maritalStatus" value="مطلقة" required>
+                            <label for="divorced">مطلقة</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="injuredHusband" name="maritalStatus" value="زوجة جريح">
+                            <label for="injuredHusband">زوجة جريح</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="prisonerWife" name="maritalStatus" value="زوجة أسير">
+                            <label for="prisonerWife">زوجة أسير</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="widow" name="maritalStatus" value="أرملة (زوجة شهيد)">
+                            <label for="widow">أرملة (زوجة شهيد)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>الوضع التعليمي للأم</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="university" name="educationLevel" value="جامعي" required>
+                            <label for="university">جامعي</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="secondary" name="educationLevel" value="ثانوي">
+                            <label for="secondary">ثانوي</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="preparatory" name="educationLevel" value="إعدادي">
+                            <label for="preparatory">إعدادي</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="primary" name="educationLevel" value="ابتدائي">
+                            <label for="primary">ابتدائي</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="existingProject">هل يوجد لديك مشروع خاص؟ إذا نعم ما هي طبيعة المشروع؟</label>
+                    <textarea id="existingProject" name="existingProject"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectIdea">(في حال لايوجد مشروع خاص) هل تمتلكين فكرة ومهارة لبدء مشروع ريادي؟ يرجى تحدديها؟</label>
+                    <textarea id="projectIdea" name="projectIdea"></textarea>
+                </div>
+            </div>
+            
+            <!-- عدد أفراد الأسرة -->
+            <div class="section">
+                <h2>عدد أفراد الأسرة</h2>
+                
+                <table id="familyMembersTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>الاسم</th>
+                            <th>رقم الهوية</th>
+                            <th>العمر</th>
+                            <th>صلة القرابة</th>
+                            <th>الحالة الصحية</th>
+                            <th>المستوي التعليمي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم إضافة الصفوف ديناميكياً -->
+                    </tbody>
+                </table>
+                
+                <button type="button" id="addMemberBtn" class="btn" style="margin: 10px auto; background-color: #2ecc71;">إضافة فرد</button>
+            </div>
+            
+            <!-- الوضع الصحي للعائلة -->
+            <div class="section">
+                <h2>الوضع الصحي للعائلة</h2>
+                
+                <div class="form-group">
+                    <label>هل يوجد أفراد في الأسرة يعانون من أمراض مزمنة؟</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="chronicYes" name="chronicDiseases" value="نعم" required>
+                            <label for="chronicYes">نعم</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="chronicNo" name="chronicDiseases" value="لا">
+                            <label for="chronicNo">لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chronicDetails">إذا نعم أذكر التفاصيل</label>
+                    <textarea id="chronicDetails" name="chronicDetails"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>هل يوجد أفراد بحاجة إلى علاج مستمر أو أجهزة طبية؟</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="treatmentYes" name="continuousTreatment" value="نعم" required>
+                            <label for="treatmentYes">نعم</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="treatmentNo" name="continuousTreatment" value="لا">
+                            <label for="treatmentNo">لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="treatmentDetails">إذا نعم أذكر التفاصيل</label>
+                    <textarea id="treatmentDetails" name="treatmentDetails"></textarea>
+                </div>
+            </div>
+            
+            <!-- الوضع المعيشي للأسرة -->
+            <div class="section">
+                <h2>الوضع المعيشي للأسرة</h2>
+                
+                <div class="form-group">
+                    <label>مصدر الدخل الأساسي</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="selfEmployed" name="incomeSource" value="عمل حر" required>
+                            <label for="selfEmployed">عمل حر</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="socialAssistance" name="incomeSource" value="مساعدات اجتماعية">
+                            <label for="socialAssistance">مساعدات اجتماعية</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="governmentSalary" name="incomeSource" value="راتب حكومي">
+                            <label for="governmentSalary">راتب حكومي</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="martyrSalary" name="incomeSource" value="راتب شهيد/ أسير">
+                            <label for="martyrSalary">راتب شهيد/ أسير</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="noIncome" name="incomeSource" value="لا يوجد">
+                            <label for="noIncome">لا يوجد</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="monthlyIncome">متوسط الدخل الشهري</label>
+                    <input type="number" id="monthlyIncome" name="monthlyIncome" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label>هل تتلقى الأسرة مساعدات منتظمة؟</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="regularHelpYes" name="regularHelp" value="نعم" required>
+                            <label for="regularHelpYes">نعم</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="regularHelpNo" name="regularHelp" value="لا">
+                            <label for="regularHelpNo">لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>هل تلقت الأسرة مساعدة من ميثاق العائلة؟</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="familyPactYes" name="familyPactHelp" value="نعم" required>
+                            <label for="familyPactYes">نعم</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="familyPactNo" name="familyPactHelp" value="لا">
+                            <label for="familyPactNo">لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="familyPactTimes">عدد مرات الاستفادة</label>
+                    <input type="number" id="familyPactTimes" name="familyPactTimes" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label>ما هو نوع المساعدات</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="foodAid" name="aidType" value="غذائية">
+                            <label for="foodAid">غذائية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cashAid" name="aidType" value="نقدية">
+                            <label for="cashAid">نقدية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="medicalAid" name="aidType" value="علاجية">
+                            <label for="medicalAid">علاجية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="otherAid" name="aidType" value="أخرى">
+                            <label for="otherAid">أخرى</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>احتياجات الأسرة الأساسية (يمكن اختيار أكثر من خيار)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="monthlySponsorship" name="basicNeeds" value="كفالة شهرية">
+                            <label for="monthlySponsorship">كفالة شهرية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="educationNeed" name="basicNeeds" value="تعليم">
+                            <label for="educationNeed">تعليم</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="treatmentNeed" name="basicNeeds" value="علاج">
+                            <label for="treatmentNeed">علاج</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="housingNeed" name="basicNeeds" value="إيواء">
+                            <label for="housingNeed">إيواء</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="foodNeed" name="basicNeeds" value="مواد غذائية">
+                            <label for="foodNeed">مواد غذائية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="psychosocialNeed" name="basicNeeds" value="دعم نفسي واجتماعي">
+                            <label for="psychosocialNeed">دعم نفسي واجتماعي</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="otherNeed" name="basicNeeds" value="أخرى">
+                            <label for="otherNeed">أخرى</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تقييم الباحث الاجتماعي -->
+            <div class="section">
+                <h2>تقييم الباحث الاجتماعي</h2>
+                
+                <div class="form-group">
+                    <label>وضع الأسرة العام</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="partiallyStable" name="familyStatus" value="مستقرة جزئيا" required>
+                            <label for="partiallyStable">مستقرة جزئيا</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="mediumNeed" name="familyStatus" value="بحاجة متوسطة">
+                            <label for="mediumNeed">بحاجة متوسطة</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="highNeed" name="familyStatus" value="شديد الحاجة">
+                            <label for="highNeed">شديد الحاجة</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="researcherNotes">ملاحظات الباحث</label>
+                    <textarea id="researcherNotes" name="researcherNotes"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="researcherName">اسم الباحث الاجتماعي</label>
+                    <input type="text" id="researcherName" name="researcherName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="researcherSignature">توقيع الباحث</label>
+                    <input type="text" id="researcherSignature" name="researcherSignature" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="visitDate">تاريخ الزيارة</label>
+                    <input type="date" id="visitDate" name="visitDate" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">إرسال البيانات</button>
+        </form>
+    </div>
+
+    <script>
+        // إضافة أعضاء الأسرة ديناميكياً
+        document.getElementById('addMemberBtn').addEventListener('click', function() {
+            const tableBody = document.querySelector('#familyMembersTable tbody');
+            const rowCount = tableBody.rows.length + 1;
+            
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${rowCount}</td>
+                <td><input type="text" name="memberName[]" required></td>
+                <td><input type="text" name="memberId[]"></td>
+                <td><input type="number" name="memberAge[]" min="0" max="120"></td>
+                <td>
+                    <select name="memberRelation[]">
+                        <option value="زوج">زوج</option>
+                        <option value="ابن">ابن</option>
+                        <option value="ابنة">ابنة</option>
+                        <option value="أخ">أخ</option>
+                        <option value="أخت">أخت</option>
+                        <option value="أم">أم</option>
+                        <option value="أب">أب</option>
+                        <option value="آخر">آخر</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="memberHealth[]">
+                        <option value="جيدة">جيدة</option>
+                        <option value="متوسطة">متوسطة</option>
+                        <option value="سيئة">سيئة</option>
+                        <option value="مرض مزمن">مرض مزمن</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="memberEducation[]">
+                        <option value="غير متعلم">غير متعلم</option>
+                        <option value="ابتدائي">ابتدائي</option>
+                        <option value="إعدادي">إعدادي</option>
+                        <option value="ثانوي">ثانوي</option>
+                        <option value="جامعي">جامعي</option>
+                        <option value="دراسات عليا">دراسات عليا</option>
+                    </select>
+                </td>
+            `;
+            
+            tableBody.appendChild(newRow);
+        });
+        
+        // معالجة إرسال النموذج
+        document.getElementById('womenBreadwinnersForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع البيانات من النموذج
+            const formData = new FormData(this);
+            const data = {};
+            
+            for (const [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // هنا يمكنك إرسال البيانات إلى الخادم أو معالجتها
+            console.log('البيانات المجمعة:', data);
+            alert('تم إرسال البيانات بنجاح!');
+            
+            // يمكنك إضافة كود هنا لإرسال البيانات إلى خادم أو قاعدة بيانات
+            // مثال: 
+            // fetch('/submit-form', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify(data)
+            // })
+            // .then(response => response.json())
+            // .then(result => {
+            //     console.log('Success:', result);
+            //     alert('تم إرسال البيانات بنجاح!');
+            // })
+            // .catch(error => {
+            //     console.error('Error:', error);
+            //     alert('حدث خطأ أثناء إرسال البيانات!');
+            // });
+        });
+    </script>
+</body>
+</html>
